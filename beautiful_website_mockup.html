@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Сайт портфоліо</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Inter", sans-serif;
+      background: #050505;
+      color: #fff;
+      text-shadow: 0 0 8px rgba(255,255,255,0.5);
+    }
+
+    header {
+      background: black;
+      padding: 50px 20px;
+      text-align: center;
+      border-bottom: 2px solid #0ff;
+      box-shadow: 0 0 25px #0ff;
+    }
+    header h1 {
+      font-size: 60px;
+      color: #0ff;
+      text-shadow: 0 0 20px #0ff;
+      margin: 0;
+    }
+    header p {
+      font-size: 22px;
+      color: #f0f;
+      text-shadow: 0 0 15px #f0f;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: #0a0a0a;
+      border: 2px solid #0ff;
+      border-radius: 20px;
+      padding: 25px;
+      margin-bottom: 30px;
+      box-shadow: 0 0 20px #0ff;
+      transition: 0.25s;
+      cursor: pointer;
+    }
+    .card:hover {
+      box-shadow: 0 0 35px #0ff;
+      transform: scale(1.02);
+    }
+    .card h2 {
+      color: #0ff;
+      text-shadow: 0 0 12px #0ff;
+      font-size: 32px;
+      margin: 0 0 10px 0;
+    }
+
+    .page {
+      display: none;
+      padding: 20px;
+      background: #0a0a0a;
+      border: 2px solid #f0f;
+      border-radius: 15px;
+      box-shadow: 0 0 25px #f0f;
+      margin-top: 30px;
+    }
+    .page h2 {
+      color: #f0f;
+      text-shadow: 0 0 10px #f0f;
+    }
+
+    .back {
+      margin-top: 20px;
+      display: inline-block;
+      color: #0ff;
+      text-shadow: 0 0 10px #0ff;
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    .button-link {
+      display: inline-block;
+      margin: 10px 0;
+      padding: 10px 20px;
+      background: #0ff;
+      color: #000;
+      text-decoration: none;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #0ff;
+      transition: 0.2s;
+    }
+    .button-link:hover {
+      box-shadow: 0 0 20px #0ff;
+      transform: scale(1.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      background: black;
+      margin-top: 40px;
+      font-size: 16px;
+      color: #0ff;
+      border-top: 2px solid #0ff;
+      text-shadow: 0 0 10px #0ff;
+    }
+  </style>
+
+  <script>
+    function openPage(id) {
+      document.querySelector('.main').style.display = 'none';
+      document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+      document.getElementById(id).style.display = 'block';
+    }
+    function backHome() {
+      document.querySelectorAll('.page').forEach(p => p.style.display = 'none');
+      document.querySelector('.main').style.display = 'block';
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Сайт Портфоліо</h1>
+    <p>Все про Материнського Тимофія</p>
+  </header>
+
+  <div class="container">
+
+    <div class="main">
+      <div class="card" onclick="openPage('p1')">
+        <h2>Головна сторінка</h2>
+        <p>Перейти →</p>
+      </div>
+
+      <div class="card" onclick="openPage('p2')">
+        <h2>Про мене</h2>
+        <p>Перейти →</p>
+      </div>
+
+      <div class="card" onclick="openPage('p3')">
+        <h2>Мої шкільні проєкти</h2>
+        <p>Перейти →</p>
+      </div>
+
+      <div class="card" onclick="openPage('p4')">
+        <h2>Мої домашні проєкти</h2>
+        <p>Перейти →</p>
+      </div>
+
+      <div class="card" onclick="openPage('p5')">
+        <h2>Мої Навички</h2>
+        <p>Перейти →</p>
+      </div>
+
+      <div class="card" onclick="openPage('p6')">
+        <h2>Контакти</h2>
+        <p>Перейти →</p>
+      </div>
+    </div>
+
+    <div id="p1" class="page">
+      <h2>Головна Сторінка</h2>
+      <p>Сторінка Материнського Тимофія (більше на сторінці про мене)</p>
+      <span class="back" onclick="backHome()">← Назад</span>
+    </div>
+
+    <div id="p2" class="page">
+      <h2>Про мене</h2>
+      <p>Я Материнський Тимофій, мені 12 років. День народження 15 березня. Маю свою інді студію розробки ігор Axolotl Games &copy; 2025</p>
+      <span class="back" onclick="backHome()">← Назад</span>
+    </div>
+
+    <div id="p3" class="page">
+      <h2>Мої шкільні проєкти</h2>
+      <p>Тут можна переглянути мої різні шкільні проєкти. Натисніть на кнопки нижче, щоб відкрити зовнішні ресурси:</p>
+      <a href="https://drive.google.com/file/d/15KGfkw4YG9JRbj8rHNok5q9KEXbx3sOT/view" target="_blank" rel="noopener" class="button-link">Проєкт 1</a>
+      <a href="https://docs.google.com/document/d/1HcOyB5z2q0vrz0jQEC6cVUVSIoMOUMCn/view" target="_blank" rel="noopener" class="button-link">Проєкт 2</a>
+      <span class="back" onclick="backHome()">← Назад</span>
+    </div>
+
+    <div id="p4" class="page">
+      <h2>Мої домашні проєкти</h2>
+      <p>Тут можна переглянути мої домашні проєкти. Натисніть на кнопки нижче, щоб перейти на сайти:</p>
+      <a href="https://sites.google.com/spschool.ukr.education/site-portfolio-mt/fsbp" target="_blank" rel="noopener" class="button-link">Fnaf Reboot Trough Pain In Ass</a>
+      <a href="https://sites.google.com/spschool.ukr.education/site-portfolio-mt/TDF" target="_blank" rel="noopener" class="button-link">Tower Defence In Unity</a>
+      <span class="back" onclick="backHome()">← Назад</span>
+    </div>
+
+    <div id="p5" class="page">
+      <h2>Мої навички</h2>
+      <p>Я вмію писати код на python, c++, c#, scratch, html. Вміло граю в теніс.</p>
+      <span class="back" onclick="backHome()">← Назад</span>
+    </div>
+
+    <div id="p6" class="page">
+      <h2>Контакти</h2>
+      <p>Телефон: +380662113346 Основна почта: contact.axolotlgames@gmail.com Шкільна: tmaterynskyi23@spschool.ukr.education</p>
+      <span class="back" onclick="backHome()">← Назад</span>
+    </div>
+
+  </div>
+
+  <footer>Axolotl Games &copy; 2025 • Сайт Портфоліо Материнського Тимофія</footer>
+</body>
+</html>
